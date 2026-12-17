@@ -124,3 +124,9 @@ Do not restore generated `.js` or `.d.ts` files beside TypeScript sources. The b
 - Follow-up local checks: 49 Node tests, 8 GIS tests, 288 scenario goldens unchanged, 5 Chromium browser tests including axe, 24 emitted artifacts verified. CSV mutation improvements: 92.90% of 169 mutants, raised minimum to 85%. Ruff clean; npm audit zero high/critical, four moderate dev findings. Final release ec690fc92484eac15a1c958d.
 - Draft PR #10 opened via GitHub MCP. First hosted CI hit an unavailable Python/Ubuntu combination; pinned Ubuntu 24.04. Confirm final hosted CI before marking feature done.
 - Hosted CI #18 installed the pinned runtime successfully but exposed Knip evaluating Vite's build-mode configuration before the generated manifest existed. Disabled Knip's Vite config evaluation, retained Vite config as an explicit source entry, and verified all 49 tests/static checks in a clean local state with dist and .release-public removed.
+
+## 2026-12-17 — PR #13 Shapely dependency update
+- Reproduced the CI failure at the strict geographic pointer comparison after updating Shapely 2.1.2 to 2.2.0.
+- Regenerated the geographic manifest with the pinned dependencies. Only the Shapely and GEOS (3.13.1 to 3.14.1) toolchain provenance fields changed. All six retained geographic artifact hashes, geographic edition ID and 288-scenario hash remained identical.
+- Local `npm run verify:full` passed all 49 Node tests, 8 GIS tests, deterministic artifact generation, static checks, production build and verification of all 24 release artifacts. The reproducibility gate remains strict. Hosted CI will verify the updated PR; no merge/deploy performed.
+- Shapely now emits a non-fatal deprecation warning for `shapely.ops.transform`; migrate that API separately with a reproducibility check.

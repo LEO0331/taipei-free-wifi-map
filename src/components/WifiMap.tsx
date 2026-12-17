@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import L from 'leaflet';
-import 'leaflet.markercluster';
+import { MarkerClusterGroup } from 'leaflet.markercluster';
 import type { Language, WifiHotspot, WifiHotspotCategory } from '../types';
 import type { Translation } from '../translations';
 import { getGoogleMapsUrl, hasValidCoordinates } from '../lib/wifi';
@@ -69,7 +69,7 @@ export function WifiMap({
 }) {
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
-  const clusters = useRef<L.MarkerClusterGroup | null>(null);
+  const clusters = useRef<MarkerClusterGroup | null>(null);
   const userMarker = useRef<L.CircleMarker | null>(null);
 
   useEffect(() => {
@@ -80,14 +80,17 @@ export function WifiMap({
       attribution: '&copy; OpenStreetMap contributors',
       maxZoom: 19,
     }).addTo(map.current);
-    clusters.current = L.markerClusterGroup({
+    clusters.current = new MarkerClusterGroup({
       showCoverageOnHover: false,
       maxClusterRadius: 52,
       chunkedLoading: true,
-    }).addTo(map.current);
+    });
+    // Markercluster v2 declarations target Leaflet 2; its runtime also supports Leaflet 1.9.
+    map.current.addLayer(clusters.current as unknown as L.Layer);
     return () => {
       map.current?.remove();
       map.current = null;
+      clusters.current = null;
     };
   }, []);
 
@@ -102,9 +105,11 @@ export function WifiMap({
         iconSize: [34, 40],
         iconAnchor: [17, 38],
       });
-      L.marker([hotspot.latitude, hotspot.longitude], { icon })
-        .bindPopup(popupContent(hotspot, language, copy), { maxWidth: 290 })
-        .addTo(layer);
+      const marker = L.marker([hotspot.latitude, hotspot.longitude], { icon }).bindPopup(
+        popupContent(hotspot, language, copy),
+        { maxWidth: 290 },
+      );
+      layer.addLayer(marker);
     });
   }, [hotspots, language, copy]);
 

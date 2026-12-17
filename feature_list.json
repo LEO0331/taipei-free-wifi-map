@@ -8,7 +8,7 @@
         "feat-009"
       ],
       "status": "in_progress",
-      "evidence": "Draft PR #10: 49 Node tests, 8 GIS tests, 5 browser tests + axe, 288 byte-identical geographic scenarios, 24 release artifacts verified, 92.90% CSV mutation score, static gates and Ruff passed. See docs/engineering-hardening.md. Hosted CI, main branch rules and live smoke are outstanding operational gates."
+      "evidence": "Draft PR #10: 49 Node tests, 8 GIS tests, 5 browser tests + axe, 288 byte-identical geographic scenarios, 24 release artifacts verified, 92.90% CSV mutation score, static gates and Ruff passed. See docs/engineering-hardening.md. Hosted CI, main branch rules and live smoke are outstanding operational gates. PR #13: Shapely 2.2.0/GEOS 3.14.1 manifest regenerated, all six geographic artifact hashes and 288 scenarios unchanged; local verify:full passed."
     },
     {
       "id": "feat-009",

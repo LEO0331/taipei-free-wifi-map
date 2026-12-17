@@ -52,9 +52,21 @@ export function buildFilterOptions(hotspots: WifiHotspot[], language: Language) 
   };
 
   return {
-    areas: collect((item) => item.areaZh, (item) => item.areaEn),
-    types: collect((item) => item.hotspotTypeZh, (item) => item.hotspotTypeEn),
-    agencies: collect((item) => item.agencyZh, (item) => item.agencyEn),
-    vendors: collect((item) => item.vendorId, () => undefined),
+    areas: collect(
+      (item) => item.areaZh,
+      (item) => item.areaEn,
+    ),
+    types: collect(
+      (item) => item.hotspotTypeZh,
+      (item) => item.hotspotTypeEn,
+    ),
+    agencies: collect(
+      (item) => item.agencyZh,
+      (item) => item.agencyEn,
+    ),
+    vendors: collect(
+      (item) => item.vendorId,
+      () => undefined,
+    ),
   };
 }

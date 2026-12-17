@@ -1,0 +1,16 @@
+{
+  "entry": [
+    "src/main.tsx",
+    "scripts/*.ts",
+    "tests/*.test.ts",
+    "e2e/*.spec.ts"
+  ],
+  "project": [
+    "src/**/*.{ts,tsx}",
+    "scripts/*.ts",
+    "tests/*.ts",
+    "e2e/*.ts",
+    "*.ts"
+  ],
+  "ignoreExportsUsedInFile": true
+}

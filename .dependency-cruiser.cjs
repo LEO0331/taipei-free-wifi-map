@@ -1,0 +1,10 @@
+module.exports={
+  forbidden:[
+    {name:'no-cycles',severity:'error',from:{path:'^src'},to:{circular:true}},
+    {name:'domain-to-ui',severity:'error',from:{path:'^src/(lib|types)'},to:{path:'^src/(components|hooks|data)|^src/App'}},
+    {name:'browser-to-node',severity:'error',from:{path:'^src'},to:{dependencyTypes:['core'],pathNot:'^$'}},
+    {name:'browser-to-raw',severity:'error',from:{path:'^src'},to:{path:'^(scripts|data/raw)'}},
+    {name:'no-unresolved',severity:'error',from:{path:'^src'},to:{couldNotResolve:true}}
+  ],
+  options:{tsConfig:{fileName:'tsconfig.app.json'},doNotFollow:{path:'node_modules'},exclude:{path:'node_modules'}}
+};

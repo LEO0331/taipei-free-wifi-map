@@ -52,8 +52,10 @@ export const translations = {
     taipeiCityOnly: '僅顯示臺北市',
     searchPlaceholder: '搜尋熱點名稱、地址、類別或機關',
     unableToGetLocation: '無法取得您的位置，請確認定位權限。',
-    availabilityDisclaimer: '本網站呈現公開資料中的 Wi-Fi 熱點位置，不代表即時可用狀態、連線速度或訊號品質。',
-    footer: '資料來源：臺北市公眾區免費無線上網熱點資料(新版)。實際服務狀態請以現場及主管機關公告為準。',
+    availabilityDisclaimer:
+      '本網站呈現公開資料中的 Wi-Fi 熱點位置，不代表即時可用狀態、連線速度或訊號品質。',
+    footer:
+      '資料來源：臺北市公眾區免費無線上網熱點資料(新版)。實際服務狀態請以現場及主管機關公告為準。',
     allAreas: '全部行政區',
     allTypes: '全部類別',
     allAgencies: '全部機關',
@@ -87,7 +89,8 @@ export const translations = {
     wifiPolicy: 'Wi-Fi Allocation & Digital Inclusion',
     policyLoading: 'Loading decision-support data…',
     showNearbyWifi: 'Show nearby Wi-Fi hotspots',
-    locationPrivacy: 'When you use location, OpenStreetMap can infer your approximate location from map tile requests.',
+    locationPrivacy:
+      'When you use location, OpenStreetMap can infer your approximate location from map tile requests.',
     hotspotName: 'Hotspot name',
     hotspotType: 'Hotspot type',
     hotspotCategory: 'Hotspot category',
@@ -129,8 +132,10 @@ export const translations = {
     taipeiCityOnly: 'Taipei City only',
     searchPlaceholder: 'Search hotspot name, address, type, or agency',
     unableToGetLocation: 'Unable to get your location. Please check location permission.',
-    availabilityDisclaimer: 'This site shows public Wi-Fi hotspot locations from open data and does not represent real-time availability, connection speed, or signal quality.',
-    footer: 'Data source: Taipei public free Wi-Fi hotspot dataset. Actual service status should be verified on site and with official notices.',
+    availabilityDisclaimer:
+      'This site shows public Wi-Fi hotspot locations from open data and does not represent real-time availability, connection speed, or signal quality.',
+    footer:
+      'Data source: Taipei public free Wi-Fi hotspot dataset. Actual service status should be verified on site and with official notices.',
     allAreas: 'All areas',
     allTypes: 'All types',
     allAgencies: 'All agencies',
@@ -147,8 +152,10 @@ export const translations = {
     updateFrequency: 'Update frequency',
     everySixMonths: 'Every 6 months',
     coordinateHandling: 'Coordinate handling',
-    outsideNote: 'Outside-Taipei records such as Xindian are retained. Turn off “Taipei City only” to view them.',
-    coordinateNote: 'Only valid WGS84 coordinates render on the map; missing and outlier coordinates remain in the conversion report.',
+    outsideNote:
+      'Outside-Taipei records such as Xindian are retained. Turn off “Taipei City only” to view them.',
+    coordinateNote:
+      'Only valid WGS84 coordinates render on the map; missing and outlier coordinates remain in the conversion report.',
     coverageNote: 'This service is an open-data directory, not a real-time network monitor.',
     language: '中文',
     mapResultCount: 'Showing on map',

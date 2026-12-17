@@ -6,7 +6,7 @@
   "private": true,
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json && vite build",
+    "build": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json && node --import tsx scripts/preparePublic.ts && vite build && node --import tsx scripts/finalizeRelease.ts",
     "preview": "vite preview",
     "test": "node --import tsx --test tests/*.test.ts",
     "data:fetch": "node --import tsx scripts/fetchWifiHotspots.ts",
@@ -20,7 +20,20 @@
     "data:measure:geographic": "node --import tsx scripts/buildWifiGeographicScenarios.ts --measure",
     "data:report:geographic": "node --import tsx scripts/runWifiGeographic.ts report",
     "data:build:geographic": "node --import tsx scripts/runWifiGeographic.ts build && node --import tsx scripts/buildWifiGeographicScenarios.ts",
-    "data:convert": "node --import tsx scripts/convertWifiHotspots.ts && node --import tsx scripts/buildWifiSummary.ts"
+    "data:convert": "node --import tsx scripts/convertWifiHotspots.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json",
+    "lint": "eslint src scripts tests e2e vite.config.ts playwright.config.ts",
+    "format": "prettier --write \"src/**/*.{ts,tsx}\" \"scripts/*.ts\" \"tests/*.ts\" \"e2e/*.ts\" \"*.ts\" public/sw.js",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx}\" \"scripts/*.ts\" \"tests/*.ts\" \"e2e/*.ts\" \"*.ts\" public/sw.js",
+    "architecture": "depcruise --config .dependency-cruiser.cjs src",
+    "deadcode": "knip --include files,exports,types,dependencies,unlisted,binaries --no-progress",
+    "test:e2e": "playwright test",
+    "test:mutation": "stryker run",
+    "test:mutation:target": "node --import tsx --test tests/csv.test.ts tests/hardening.test.ts",
+    "verify:fast": "npm run typecheck && npm run lint && npm run format:check && npm run architecture && npm run deadcode && npm test",
+    "verify:full": "npm run verify:fast && npm run data:convert && npm run data:audit:wifi-policy && npm run data:build:wifi-policy && npm run data:audit:geographic && npm run data:verify:geographic && npm run build && npm run verify:release",
+    "verify:release": "node --import tsx scripts/verifyRelease.ts",
+    "test:agent": "node --import tsx --test tests/hardening.test.ts tests/release.test.ts"
   },
   "repository": {
     "type": "git",
@@ -40,14 +53,24 @@
     "react-dom": "^19.2.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.0",
+    "@stryker-mutator/core": "10.1.1",
+    "@types/geojson": "7946.0.16",
     "@types/leaflet": "^1.9.21",
     "@types/leaflet.markercluster": "^1.5.6",
     "@types/node": "^25.9.3",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.2",
+    "dependency-cruiser": "18.9.1",
+    "eslint": "10.17.0",
+    "fast-check": "5.0.0",
+    "knip": "6.56.2",
+    "prettier": "3.10.3",
     "tsx": "^4.22.4",
     "typescript": "^6.0.3",
+    "typescript-eslint": "8.76.0",
     "vite": "^8.4.4"
   }
 }

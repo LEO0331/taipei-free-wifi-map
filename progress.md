@@ -114,3 +114,9 @@ Historical session record follows unchanged.
 ## Notes for Next Session
 
 Do not restore generated `.js` or `.d.ts` files beside TypeScript sources. The build uses `--noEmit`.
+
+## 2026-12-17 — TWF engineering hardening
+- Dedicated review branch; no merge/deployment requested. Baseline init passed 38 Node + 8 GIS tests.
+- Implemented TWF-01–22 baseline, detailed scope and remaining operational gates in docs/engineering-hardening.md.
+- Fast verification passed 46 Node tests and type/lint/format/import/dead-code gates. Chromium uncovered directory accent contrast; CSS adjusted and final verification rerunning.
+- Main branch protection is a maintainer action, and deployed smoke must run after an authorized merge.

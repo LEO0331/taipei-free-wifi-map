@@ -1,6 +1,6 @@
 {
   "sourceFile": "data/raw/wifi-hotspots/Taipei_Free_AP_總表1141218.csv",
-  "convertedAt": "2026-06-18T05:43:51.150Z",
+  "sourceSha256": "c230610998a33309677fa235ec11b05d047bf3c9379dc6a7683ff3645a422c15",
   "source": "臺北市公眾區免費無線上網熱點資料(新版)",
   "inputCount": 3297,
   "outputCount": 3297,

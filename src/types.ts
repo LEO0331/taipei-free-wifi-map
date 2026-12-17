@@ -16,6 +16,15 @@ export type WifiHotspotCategory =
   | 'visitor_center'
   | 'other';
 
+declare const latitudeBrand: unique symbol;
+declare const longitudeBrand: unique symbol;
+export type Latitude = number & { readonly [latitudeBrand]: true };
+export type Longitude = number & { readonly [longitudeBrand]: true };
+export type HotspotCoordinates =
+  | { coordinateStatus: 'valid'; latitude: Latitude; longitude: Longitude }
+  | { coordinateStatus: 'missing'; latitude?: number; longitude?: number }
+  | { coordinateStatus: 'outlier'; latitude: number; longitude: number };
+
 export type WifiHotspot = {
   id: string;
   siteId: string;
@@ -31,9 +40,6 @@ export type WifiHotspot = {
   cityZh?: string;
   areaZh: string;
   addressZh: string;
-  latitude?: number;
-  longitude?: number;
-  coordinateStatus: CoordinateStatus;
   isTaipeiCity: boolean;
   ministryEn?: string;
   agencyEn?: string;
@@ -43,7 +49,7 @@ export type WifiHotspot = {
   areaEn?: string;
   addressEn?: string;
   source: string;
-};
+} & HotspotCoordinates;
 
 export type WifiSummary = {
   total: number;
@@ -67,7 +73,7 @@ export type Filters = {
 
 export type ConversionReport = {
   sourceFile: string;
-  convertedAt: string;
+  sourceSha256: string;
   source: string;
   inputCount: number;
   outputCount: number;

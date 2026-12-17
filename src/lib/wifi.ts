@@ -1,5 +1,8 @@
 import type {
   CoordinateStatus,
+  HotspotCoordinates,
+  Latitude,
+  Longitude,
   Filters,
   Language,
   WifiHotspot,
@@ -35,40 +38,43 @@ export function normalizeColumnName(raw: string): string {
 
 export function parseCoordinate(raw: unknown): number | undefined {
   if (raw === null || raw === undefined || String(raw).trim() === '') return undefined;
+  if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(String(raw).trim())) return undefined;
   const coordinate = Number(String(raw).trim());
   return Number.isFinite(coordinate) ? coordinate : undefined;
 }
 
-export function validateWifiCoordinate(
-  longitude?: number,
-  latitude?: number,
-): CoordinateStatus {
+export function validateWifiCoordinate(longitude?: number, latitude?: number): CoordinateStatus {
   if (longitude === undefined || latitude === undefined) return 'missing';
   const { minLng, maxLng, minLat, maxLat } = TAIPEI_WIFI_BOUNDS;
-  return longitude >= minLng &&
-    longitude <= maxLng &&
-    latitude >= minLat &&
-    latitude <= maxLat
+  return longitude >= minLng && longitude <= maxLng && latitude >= minLat && latitude <= maxLat
     ? 'valid'
     : 'outlier';
 }
 
+export function makeCoordinates(longitude?: number, latitude?: number): HotspotCoordinates {
+  const lon = Number.isFinite(longitude) ? longitude : undefined;
+  const lat = Number.isFinite(latitude) ? latitude : undefined;
+  if (lon === undefined || lat === undefined)
+    return { latitude: lat, longitude: lon, coordinateStatus: 'missing' };
+  if (validateWifiCoordinate(lon, lat) === 'valid')
+    return { latitude: lat as Latitude, longitude: lon as Longitude, coordinateStatus: 'valid' };
+  return { latitude: lat, longitude: lon, coordinateStatus: 'outlier' };
+}
+
 export function hasValidCoordinates(
   hotspot: WifiHotspot,
-): hotspot is WifiHotspot & {
-  latitude: number;
-  longitude: number;
-  coordinateStatus: 'valid';
-} {
+): hotspot is WifiHotspot & Extract<HotspotCoordinates, { coordinateStatus: 'valid' }> {
   return (
     hotspot.coordinateStatus === 'valid' &&
-    hotspot.latitude !== undefined &&
-    hotspot.longitude !== undefined
+    validateWifiCoordinate(hotspot.longitude, hotspot.latitude) === 'valid'
   );
 }
 
 export function normalizeArea(raw: string): string {
-  const area = raw.trim().replace(/^(?:臺北市|台北市)\s*/, '').replace(/\s+/g, '');
+  const area = raw
+    .trim()
+    .replace(/^(?:臺北市|台北市)\s*/, '')
+    .replace(/\s+/g, '');
   return area && !area.endsWith('區') ? `${area}區` : area;
 }
 
@@ -89,10 +95,7 @@ export function classifyWifiHotspotType(stype: string): WifiHotspotCategory {
   return 'other';
 }
 
-export function filterWifiHotspots(
-  hotspots: WifiHotspot[],
-  filters: Filters,
-): WifiHotspot[] {
+export function filterWifiHotspots(hotspots: WifiHotspot[], filters: Filters): WifiHotspot[] {
   const query = filters.search.trim().toLocaleLowerCase();
   return hotspots.filter((hotspot) => {
     if (filters.taipeiCityOnly && !hotspot.isTaipeiCity) return false;
@@ -132,10 +135,9 @@ export function calculateDistanceMeters(
   const longitudeDelta = radians(itemLng - userLng);
   const a =
     Math.sin(latitudeDelta / 2) ** 2 +
-    Math.cos(radians(userLat)) *
-      Math.cos(radians(itemLat)) *
-      Math.sin(longitudeDelta / 2) ** 2;
-  return earthRadius * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    Math.cos(radians(userLat)) * Math.cos(radians(itemLat)) * Math.sin(longitudeDelta / 2) ** 2;
+  const clamped = Math.max(0, Math.min(1, a));
+  return earthRadius * 2 * Math.atan2(Math.sqrt(clamped), Math.sqrt(1 - clamped));
 }
 
 export function formatDistance(distanceMeters: number, language: Language): string {
@@ -165,9 +167,10 @@ export function buildWifiSummary(hotspots: WifiHotspot[]): WifiSummary {
     byType: countBy(hotspots.map((item) => item.hotspotTypeZh || '其他')).map(
       ([hotspotType, count]) => ({ hotspotType, count }),
     ),
-    byCategory: countBy(hotspots.map((item) => item.hotspotCategory)).map(
-      ([category, count]) => ({ category, count }),
-    ),
+    byCategory: countBy(hotspots.map((item) => item.hotspotCategory)).map(([category, count]) => ({
+      category,
+      count,
+    })),
     byAgency: countBy(hotspots.map((item) => item.agencyZh).filter(Boolean) as string[]).map(
       ([agency, count]) => ({ agency, count }),
     ),

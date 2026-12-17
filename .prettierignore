@@ -1,0 +1,10 @@
+node_modules
+dist
+.release-public
+public/data
+data/raw
+docs
+package-lock.json
+progress.md
+session-handoff.md
+reports

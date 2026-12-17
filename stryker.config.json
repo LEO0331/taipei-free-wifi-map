@@ -1,0 +1,32 @@
+{
+  "mutate": [
+    "src/lib/csv.ts"
+  ],
+  "testRunner": "command",
+  "commandRunner": {
+    "command": "npm run test:mutation:target"
+  },
+  "reporters": [
+    "clear-text",
+    "progress",
+    "json"
+  ],
+  "thresholds": {
+    "high": 85,
+    "low": 65,
+    "break": 60
+  },
+  "concurrency": 3,
+  "timeoutMS": 10000,
+  "incremental": false,
+  "ignorePatterns": [
+    ".venv-gis",
+    "dist",
+    ".release-public",
+    "test-results",
+    "playwright-report",
+    "reports",
+    "docs",
+    ".git"
+  ]
+}

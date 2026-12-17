@@ -48,7 +48,7 @@
   "homepage": "https://LEO0331.github.io/taipei-free-wifi-map/",
   "dependencies": {
     "leaflet": "^1.9.4",
-    "leaflet.markercluster": "^1.5.3",
+    "leaflet.markercluster": "^2.0.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7"
   },

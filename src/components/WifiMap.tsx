@@ -84,10 +84,13 @@ export function WifiMap({
       showCoverageOnHover: false,
       maxClusterRadius: 52,
       chunkedLoading: true,
-    }).addTo(map.current);
+    });
+    // Markercluster v2 declarations target Leaflet 2; its runtime also supports Leaflet 1.9.
+    map.current.addLayer(clusters.current as unknown as L.Layer);
     return () => {
       map.current?.remove();
       map.current = null;
+      clusters.current = null;
     };
   }, []);
 
@@ -102,9 +105,11 @@ export function WifiMap({
         iconSize: [34, 40],
         iconAnchor: [17, 38],
       });
-      L.marker([hotspot.latitude, hotspot.longitude], { icon })
-        .bindPopup(popupContent(hotspot, language, copy), { maxWidth: 290 })
-        .addTo(layer);
+      const marker = L.marker([hotspot.latitude, hotspot.longitude], { icon }).bindPopup(
+        popupContent(hotspot, language, copy),
+        { maxWidth: 290 },
+      );
+      layer.addLayer(marker);
     });
   }, [hotspots, language, copy]);
 

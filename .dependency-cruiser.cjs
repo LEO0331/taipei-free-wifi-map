@@ -6,5 +6,5 @@ module.exports={
     {name:'browser-to-raw',severity:'error',from:{path:'^src'},to:{path:'^(scripts|data/raw)'}},
     {name:'no-unresolved',severity:'error',from:{path:'^src'},to:{couldNotResolve:true}}
   ],
-  options:{tsConfig:{fileName:'tsconfig.app.json'},doNotFollow:{path:'node_modules'},exclude:{path:'node_modules'}}
+  options:{enhancedResolveOptions:{exportsFields:['exports'],conditionNames:['import','browser','default','require','node']},tsConfig:{fileName:'tsconfig.app.json'},doNotFollow:{path:'node_modules'},exclude:{path:'node_modules'}}
 };

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import L from 'leaflet';
-import 'leaflet.markercluster';
+import { MarkerClusterGroup } from 'leaflet.markercluster';
 import type { Language, WifiHotspot, WifiHotspotCategory } from '../types';
 import type { Translation } from '../translations';
 import { getGoogleMapsUrl, hasValidCoordinates } from '../lib/wifi';
@@ -69,7 +69,7 @@ export function WifiMap({
 }) {
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
-  const clusters = useRef<L.MarkerClusterGroup | null>(null);
+  const clusters = useRef<MarkerClusterGroup | null>(null);
   const userMarker = useRef<L.CircleMarker | null>(null);
 
   useEffect(() => {
@@ -80,7 +80,7 @@ export function WifiMap({
       attribution: '&copy; OpenStreetMap contributors',
       maxZoom: 19,
     }).addTo(map.current);
-    clusters.current = L.markerClusterGroup({
+    clusters.current = new MarkerClusterGroup({
       showCoverageOnHover: false,
       maxClusterRadius: 52,
       chunkedLoading: true,

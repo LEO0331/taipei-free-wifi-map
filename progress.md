@@ -120,3 +120,6 @@ Do not restore generated `.js` or `.d.ts` files beside TypeScript sources. The b
 - Implemented TWF-01–22 baseline, detailed scope and remaining operational gates in docs/engineering-hardening.md.
 - Fast verification passed 46 Node tests and type/lint/format/import/dead-code gates. Chromium uncovered directory accent contrast; CSS adjusted and final verification rerunning.
 - Main branch protection is a maintainer action, and deployed smoke must run after an authorized merge.
+
+- Follow-up local checks: 49 Node tests, 8 GIS tests, 288 scenario goldens unchanged, 5 Chromium browser tests including axe, 24 emitted artifacts verified. CSV mutation improvements: 92.90% of 169 mutants, raised minimum to 85%. Ruff clean; npm audit zero high/critical, four moderate dev findings. Final release ec690fc92484eac15a1c958d.
+- Draft PR #10 opened via GitHub MCP. First hosted CI hit an unavailable Python/Ubuntu combination; pinned Ubuntu 24.04. Confirm final hosted CI before marking feature done.

@@ -1,5 +1,6 @@
 import { ResearchMap } from './ResearchMap';
 import { fetchDataset } from '../data/load';
+import { validateDistrictGeometry } from '../lib/geometryContract';
 import { useEffect, useMemo, useState } from 'react';
 import type { GeoJsonObject } from 'geojson';
 import type { Language } from '../types';
@@ -310,7 +311,7 @@ export default function WifiGeographicDashboard({ language }: { language: Langua
     fetch(root + d.path, { signal: controller.signal })
       .then((r) => checkedGeographicJson(r, d))
       .then((value) => {
-        if (!controller.signal.aborted) setGeometry(value as GeoJsonObject);
+        if (!controller.signal.aborted) setGeometry(validateDistrictGeometry(value));
       })
       .catch(() => {
         if (!controller.signal.aborted) setBoundaryError(true);

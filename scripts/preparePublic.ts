@@ -1,6 +1,7 @@
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { validateDistrictGeometry } from '../src/lib/geometryContract.js';
 import { validateHotspots } from '../src/lib/datasetContracts.js';
 import { validateWifiPolicySnapshot } from '../src/lib/wifiPolicy.js';
 import {
@@ -112,9 +113,11 @@ for (const [name, descriptor] of Object.entries(geo.artifacts)) {
   else if (name === 'excluded.json') {
     const out = value.map(publicFacility);
     value.splice(0, value.length, ...out);
-  } else if (name === 'boundaries.geojson')
+  } else if (name === 'boundaries.geojson') {
+    validateDistrictGeometry(value);
     for (const feature of value.features)
       feature.properties = pickFields(feature.properties, ['district']);
+  }
   assertNoRawContacts(value);
   const body = [
     'snapshot.json',

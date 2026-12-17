@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import * as fc from 'fast-check';
 import { readFile } from 'node:fs/promises';
 import { parseCsv, safeCsvCell } from '../src/lib/csv.js';
+import { validateDistrictGeometry } from '../src/lib/geometryContract.js';
 import { validateHotspots } from '../src/lib/datasetContracts.js';
 import { calculateDistanceMeters, makeCoordinates } from '../src/lib/wifi.js';
 import { assertNoRawContacts, publicFacility } from '../src/lib/publication.js';
@@ -117,4 +118,19 @@ test('geographic scenario invariants on generated setting combinations and input
     ),
     { seed: 20261217, numRuns: 100 },
   );
+});
+
+test('district geometry requires WGS84 closed polygon rings and unique district identifiers', async () => {
+  const root = 'public/data/wifi-policy/geographic-v1.1/';
+  const manifest = JSON.parse(await readFile(root + 'manifest.json', 'utf8'));
+  const geometry = JSON.parse(
+    await readFile(root + manifest.artifacts['boundaries.geojson'].path, 'utf8'),
+  );
+  assert.equal(validateDistrictGeometry(geometry).features.length, 12);
+  const invalid = structuredClone(geometry);
+  invalid.features[0].geometry.coordinates[0][0] = [300000, 2700000];
+  assert.throws(() => validateDistrictGeometry(invalid));
+  const repeated = structuredClone(geometry);
+  repeated.features[1].properties.district = repeated.features[0].properties.district;
+  assert.throws(() => validateDistrictGeometry(repeated));
 });

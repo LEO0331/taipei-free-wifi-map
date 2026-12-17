@@ -8,7 +8,7 @@
         "feat-009"
       ],
       "status": "in_progress",
-      "evidence": "See docs/engineering-hardening.md and progress.md; local checks in progress. Branch protection, hosted CI and live smoke require maintainer/deployment context."
+      "evidence": "Draft PR #10: 49 Node tests, 8 GIS tests, 5 browser tests + axe, 288 byte-identical geographic scenarios, 24 release artifacts verified, 92.90% CSV mutation score, static gates and Ruff passed. See docs/engineering-hardening.md. Hosted CI, main branch rules and live smoke are outstanding operational gates."
     },
     {
       "id": "feat-009",

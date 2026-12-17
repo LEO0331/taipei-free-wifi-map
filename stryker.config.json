@@ -12,9 +12,9 @@
     "json"
   ],
   "thresholds": {
-    "high": 85,
-    "low": 65,
-    "break": 60
+    "high": 95,
+    "low": 85,
+    "break": 85
   },
   "concurrency": 3,
   "timeoutMS": 10000,
@@ -28,5 +28,6 @@
     "reports",
     "docs",
     ".git"
-  ]
+  ],
+  "disableTypeChecks": false
 }

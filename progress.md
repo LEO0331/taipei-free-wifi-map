@@ -123,3 +123,4 @@ Do not restore generated `.js` or `.d.ts` files beside TypeScript sources. The b
 
 - Follow-up local checks: 49 Node tests, 8 GIS tests, 288 scenario goldens unchanged, 5 Chromium browser tests including axe, 24 emitted artifacts verified. CSV mutation improvements: 92.90% of 169 mutants, raised minimum to 85%. Ruff clean; npm audit zero high/critical, four moderate dev findings. Final release ec690fc92484eac15a1c958d.
 - Draft PR #10 opened via GitHub MCP. First hosted CI hit an unavailable Python/Ubuntu combination; pinned Ubuntu 24.04. Confirm final hosted CI before marking feature done.
+- Hosted CI #18 installed the pinned runtime successfully but exposed Knip evaluating Vite's build-mode configuration before the generated manifest existed. Disabled Knip's Vite config evaluation, retained Vite config as an explicit source entry, and verified all 49 tests/static checks in a clean local state with dist and .release-public removed.

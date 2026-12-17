@@ -83,21 +83,53 @@ export function FilterPanel({
           onChange={(event) => select('search', event.target.value)}
         />
       </label>
-      <select aria-label={copy.area} value={filters.area} onChange={(event) => select('area', event.target.value)}>
+      <select
+        aria-label={copy.area}
+        value={filters.area}
+        onChange={(event) => select('area', event.target.value)}
+      >
         <option value="">{copy.allAreas}</option>
-        {options.areas.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
+        {options.areas.map(({ value, label }) => (
+          <option key={value} value={value}>
+            {label}
+          </option>
+        ))}
       </select>
-      <select aria-label={copy.hotspotType} value={filters.hotspotType} onChange={(event) => select('hotspotType', event.target.value)}>
+      <select
+        aria-label={copy.hotspotType}
+        value={filters.hotspotType}
+        onChange={(event) => select('hotspotType', event.target.value)}
+      >
         <option value="">{copy.allTypes}</option>
-        {options.types.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
+        {options.types.map(({ value, label }) => (
+          <option key={value} value={value}>
+            {label}
+          </option>
+        ))}
       </select>
-      <select aria-label={copy.agency} value={filters.agency} onChange={(event) => select('agency', event.target.value)}>
+      <select
+        aria-label={copy.agency}
+        value={filters.agency}
+        onChange={(event) => select('agency', event.target.value)}
+      >
         <option value="">{copy.allAgencies}</option>
-        {options.agencies.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
+        {options.agencies.map(({ value, label }) => (
+          <option key={value} value={value}>
+            {label}
+          </option>
+        ))}
       </select>
-      <select aria-label={copy.vendor} value={filters.vendor} onChange={(event) => select('vendor', event.target.value)}>
+      <select
+        aria-label={copy.vendor}
+        value={filters.vendor}
+        onChange={(event) => select('vendor', event.target.value)}
+      >
         <option value="">{copy.allVendors}</option>
-        {options.vendors.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
+        {options.vendors.map(({ value, label }) => (
+          <option key={value} value={value}>
+            {label}
+          </option>
+        ))}
       </select>
       <label className="checkbox-field">
         <input
@@ -112,7 +144,12 @@ export function FilterPanel({
 }
 
 export function DisclaimerNotice({ copy }: { copy: Translation }) {
-  return <aside className="disclaimer"><span aria-hidden="true">ⓘ</span>{copy.availabilityDisclaimer}</aside>;
+  return (
+    <aside className="disclaimer">
+      <span aria-hidden="true">ⓘ</span>
+      {copy.availabilityDisclaimer}
+    </aside>
+  );
 }
 
 export function Footer({ copy }: { copy: Translation }) {

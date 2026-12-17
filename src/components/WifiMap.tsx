@@ -95,19 +95,17 @@ export function WifiMap({
     const layer = clusters.current;
     if (!layer) return;
     layer.clearLayers();
-    hotspots
-      .filter(hasValidCoordinates)
-      .forEach((hotspot) => {
-        const icon = L.divIcon({
-          className: 'wifi-marker',
-          html: `<span>${markerEmoji[hotspot.hotspotCategory]}</span>`,
-          iconSize: [34, 40],
-          iconAnchor: [17, 38],
-        });
-        L.marker([hotspot.latitude, hotspot.longitude], { icon })
-          .bindPopup(popupContent(hotspot, language, copy), { maxWidth: 290 })
-          .addTo(layer);
+    hotspots.filter(hasValidCoordinates).forEach((hotspot) => {
+      const icon = L.divIcon({
+        className: 'wifi-marker',
+        html: `<span>${markerEmoji[hotspot.hotspotCategory]}</span>`,
+        iconSize: [34, 40],
+        iconAnchor: [17, 38],
       });
+      L.marker([hotspot.latitude, hotspot.longitude], { icon })
+        .bindPopup(popupContent(hotspot, language, copy), { maxWidth: 290 })
+        .addTo(layer);
+    });
   }, [hotspots, language, copy]);
 
   useEffect(() => {

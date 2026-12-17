@@ -1,0 +1,18 @@
+{
+  "entry": [
+    "src/main.tsx",
+    "scripts/*.ts",
+    "tests/*.test.ts",
+    "e2e/*.spec.ts",
+    "vite.config.ts"
+  ],
+  "project": [
+    "src/**/*.{ts,tsx}",
+    "scripts/*.ts",
+    "tests/*.ts",
+    "e2e/*.ts",
+    "*.ts"
+  ],
+  "ignoreExportsUsedInFile": true,
+  "vite": false
+}

@@ -1,0 +1,8 @@
+{
+  "path": "data/raw/wifi-hotspots/Taipei_Free_AP_總表1141218.csv",
+  "sha256": "c230610998a33309677fa235ec11b05d047bf3c9379dc6a7683ff3645a422c15",
+  "bytes": 1626772,
+  "catalogueUrl": "https://data.taipei/dataset/detail?id=6aa6532d-652f-4c1b-814a-4646b75407af",
+  "resourceUrl": "https://data.taipei/api/frontstage/tpeod/dataset/resource.download?rid=549b3a9b-eb6c-4cb1-848b-8c238735e2db",
+  "qualification": "Retained explorer edition; filename does not independently establish publication date."
+}

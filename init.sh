@@ -6,19 +6,11 @@ echo "=== Harness Initialization ==="
 echo "=== npm ci ==="
 npm ci
 
-echo "=== npm run data:convert ==="
-npm run data:convert
-
-echo "=== Offline geographic tooling, audit and build ==="
+echo "=== Initialize pinned GIS dependencies ==="
 npm run data:setup:geographic
-npm run data:audit:geographic
-npm run data:verify:geographic
 
-echo "=== npm test (including rebuilt artifact hashes) ==="
-npm test
-
-echo "=== npm run build ==="
-npm run build
+echo "=== Full reproducible verification ==="
+npm run verify:full
 
 echo "=== Verification Complete ==="
 echo ""

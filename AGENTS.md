@@ -74,3 +74,7 @@ If you encounter:
 - **Unclear requirements**: Check the spec and current generated data before asking
 - **Repeated test failures**: Update progress, flag for human review
 - **Scope ambiguity**: Re-read `feature_list.json` for definition of done
+
+## Engineering guardrails
+
+Read `docs/engineering-hardening.md` for the TWF assurance baseline. Prefer enforceable contracts over agent instructions: build public data only from the accepted source and explicit distribution allowlist; do not bypass the release hashes, cast invalid coordinates into valid ones, duplicate CSV utilities, or couple geographic availability to A-mode data. Add a failing deterministic regression for each bug. Use `npm run verify:fast`, then `npm run verify:full`, the Playwright browser tests, and mutation gates before requesting review. Regenerate artifacts with the pinned tools; do not normalize or edit generated data by hand. Never claim a deployed release, branch rule, browser check, or formal proof without actual evidence.

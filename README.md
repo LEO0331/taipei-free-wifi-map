@@ -36,17 +36,16 @@ npm run data:fetch
 npm run data:fetch -- --force
 ```
 
-Convert the newest raw CSV:
+Convert the explicitly admitted retained CSV (verified by SHA-256 and byte count):
 
 ```bash
 npm run data:convert
 ```
 
-Convert a specific uploaded CSV:
+Convert a specific CSV only after review and admission in data/raw/wifi-hotspots/accepted-source.json:
 
 ```bash
 node --import tsx scripts/convertWifiHotspots.ts "/path/to/Taipei_Free_AP_總表1141218.csv"
-node --import tsx scripts/buildWifiSummary.ts
 ```
 
 ### Field mapping
@@ -120,3 +119,7 @@ Fetching, auditing and building policy data do not migrate the original explorer
 Python 3.14 is required for the offline GIS audit (no browser GIS dependency). Run `npm run data:setup:geographic`, `npm run data:audit:geographic`, `npm run data:build:geographic` and `npm run data:verify:geographic`. `./init.sh` includes setup, audit and byte-for-byte reproducibility checks. Live source fetching is separate from Pages builds.
 
 See the [source validation](docs/wifi-allocation-v1.1-source-validation.md), [coordinate contracts](docs/wifi-allocation-v1.1-coordinate-contract.md), [methodology and reproduction](docs/wifi-allocation-v1.1-methodology.md), [Traditional Chinese MVP](docs/wifi-allocation-v1.1-decision-mvp.zh-TW.md), [actual source-derived results](docs/evidence/geographic-v1.1/results.md) and [delivery evidence](docs/wifi-allocation-v1.1-delivery.md). v1.0 documents remain historical evidence.
+
+### Engineering verification
+
+See [Engineering hardening](docs/engineering-hardening.md) for the TWF-01–22 backlog, command matrix, release/privacy model, and maintainer checks. Use `npm run verify:fast` for local changes and `npm run verify:full` for deterministic release verification; run the browser and mutation checks before review. Production builds publish a reviewed subset of retained artifacts with a release manifest (not a wholesale copy of public research files).

@@ -114,3 +114,13 @@ Historical session record follows unchanged.
 ## Notes for Next Session
 
 Do not restore generated `.js` or `.d.ts` files beside TypeScript sources. The build uses `--noEmit`.
+
+## 2026-12-17 — TWF engineering hardening
+- Dedicated review branch; no merge/deployment requested. Baseline init passed 38 Node + 8 GIS tests.
+- Implemented TWF-01–22 baseline, detailed scope and remaining operational gates in docs/engineering-hardening.md.
+- Fast verification passed 46 Node tests and type/lint/format/import/dead-code gates. Chromium uncovered directory accent contrast; CSS adjusted and final verification rerunning.
+- Main branch protection is a maintainer action, and deployed smoke must run after an authorized merge.
+
+- Follow-up local checks: 49 Node tests, 8 GIS tests, 288 scenario goldens unchanged, 5 Chromium browser tests including axe, 24 emitted artifacts verified. CSV mutation improvements: 92.90% of 169 mutants, raised minimum to 85%. Ruff clean; npm audit zero high/critical, four moderate dev findings. Final release ec690fc92484eac15a1c958d.
+- Draft PR #10 opened via GitHub MCP. First hosted CI hit an unavailable Python/Ubuntu combination; pinned Ubuntu 24.04. Confirm final hosted CI before marking feature done.
+- Hosted CI #18 installed the pinned runtime successfully but exposed Knip evaluating Vite's build-mode configuration before the generated manifest existed. Disabled Knip's Vite config evaluation, retained Vite config as an explicit source entry, and verified all 49 tests/static checks in a clean local state with dist and .release-public removed.

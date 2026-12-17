@@ -26,15 +26,35 @@ export function HotspotCard({
         {!hotspot.isTaipeiCity && <span className="outside-badge">{copy.outsideBadge}</span>}
       </div>
       <dl>
-        <div><dt>{copy.district}</dt><dd>{text.area || '—'}</dd></div>
-        <div><dt>{copy.address}</dt><dd>{text.address}</dd></div>
-        {text.agency && <div><dt>{copy.agency}</dt><dd>{text.agency}</dd></div>}
-        {hotspot.vendorId && <div><dt>{copy.vendor}</dt><dd>{hotspot.vendorId}</dd></div>}
+        <div>
+          <dt>{copy.district}</dt>
+          <dd>{text.area || '—'}</dd>
+        </div>
+        <div>
+          <dt>{copy.address}</dt>
+          <dd>{text.address}</dd>
+        </div>
+        {text.agency && (
+          <div>
+            <dt>{copy.agency}</dt>
+            <dd>{text.agency}</dd>
+          </div>
+        )}
+        {hotspot.vendorId && (
+          <div>
+            <dt>{copy.vendor}</dt>
+            <dd>{hotspot.vendorId}</dd>
+          </div>
+        )}
       </dl>
       <div className="card-actions">
         {distance !== undefined && <strong>{formatDistance(distance, language)}</strong>}
         {hotspot.latitude !== undefined && hotspot.longitude !== undefined && (
-          <a href={getGoogleMapsUrl(hotspot.latitude, hotspot.longitude)} target="_blank" rel="noreferrer">
+          <a
+            href={getGoogleMapsUrl(hotspot.latitude, hotspot.longitude)}
+            target="_blank"
+            rel="noreferrer"
+          >
             {copy.openGoogleMaps} ↗
           </a>
         )}
@@ -57,8 +77,13 @@ export function HotspotDirectory({
   return (
     <section className="content-section">
       <div className="section-heading">
-        <div><span className="section-number">03</span><h2>{copy.hotspotDirectory}</h2></div>
-        <p>{hotspots.length.toLocaleString()} {copy.listedHotspots}</p>
+        <div>
+          <span className="section-number">03</span>
+          <h2>{copy.hotspotDirectory}</h2>
+        </div>
+        <p>
+          {hotspots.length.toLocaleString()} {copy.listedHotspots}
+        </p>
       </div>
       {hotspots.length ? (
         <>
@@ -73,7 +98,9 @@ export function HotspotDirectory({
             </button>
           )}
         </>
-      ) : <p className="empty-state">{copy.noResults}</p>}
+      ) : (
+        <p className="empty-state">{copy.noResults}</p>
+      )}
     </section>
   );
 }
@@ -100,12 +127,22 @@ export function NearbyWifiHotspots({
   return (
     <section className="content-section nearby-section">
       <div className="section-heading">
-        <div><span className="section-number">02</span><h2>{copy.nearbyHotspots}</h2></div>
-        {hasLocation && <p>{nearby.length.toLocaleString()} {copy.listedHotspots}</p>}
+        <div>
+          <span className="section-number">02</span>
+          <h2>{copy.nearbyHotspots}</h2>
+        </div>
+        {hasLocation && (
+          <p>
+            {nearby.length.toLocaleString()} {copy.listedHotspots}
+          </p>
+        )}
       </div>
       <div className="nearby-controls">
-        <button className="primary-button" onClick={onLocate} aria-describedby="location-privacy">◎ {copy.showNearbyWifi}</button>
-        <label>{copy.radius}
+        <button className="primary-button" onClick={onLocate} aria-describedby="location-privacy">
+          ◎ {copy.showNearbyWifi}
+        </button>
+        <label>
+          {copy.radius}
           <select value={radius} onChange={(event) => onRadiusChange(Number(event.target.value))}>
             <option value={300}>300m</option>
             <option value={500}>500m</option>
@@ -114,12 +151,24 @@ export function NearbyWifiHotspots({
           </select>
         </label>
       </div>
-      <p id="location-privacy" className="location-privacy">{copy.locationPrivacy}</p>
-      {error && <p className="error-message" role="alert">{error}</p>}
+      <p id="location-privacy" className="location-privacy">
+        {copy.locationPrivacy}
+      </p>
+      {error && (
+        <p className="error-message" role="alert">
+          {error}
+        </p>
+      )}
       {hasLocation && <p className="location-ready">● {copy.locationReady}</p>}
       <div className="directory-grid">
         {nearby.map(({ hotspot, distance }) => (
-          <HotspotCard key={hotspot.id} hotspot={hotspot} distance={distance} language={language} copy={copy} />
+          <HotspotCard
+            key={hotspot.id}
+            hotspot={hotspot}
+            distance={distance}
+            language={language}
+            copy={copy}
+          />
         ))}
       </div>
       {hasLocation && nearby.length === 0 && <p className="empty-state">{copy.noResults}</p>}

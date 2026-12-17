@@ -1,6 +1,16 @@
 {
   "features": [
     {
+      "id": "feat-010",
+      "name": "Engineering hardening TWF-01–22",
+      "description": "Executable assurance backlog for data contracts, CI and static analysis, releases, tests, publication privacy and agent regression safeguards",
+      "dependencies": [
+        "feat-009"
+      ],
+      "status": "in_progress",
+      "evidence": "Draft PR #10: 49 Node tests, 8 GIS tests, 5 browser tests + axe, 288 byte-identical geographic scenarios, 24 release artifacts verified, 92.90% CSV mutation score, static gates and Ruff passed. See docs/engineering-hardening.md. Hosted CI, main branch rules and live smoke are outstanding operational gates."
+    },
+    {
       "id": "feat-009",
       "name": "Mouse-wheel zoom on the investigation candidate map",
       "description": "Enable Leaflet mouse-wheel zoom in Mode B and explain wheel, button and drag gestures in both languages",

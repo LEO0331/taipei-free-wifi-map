@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { WifiHotspot } from '../src/types.js';
+import { validateHotspots } from '../src/lib/datasetContracts.js';
 import {
   buildWifiSummary,
   calculateDistanceMeters,
@@ -15,24 +16,27 @@ import {
   validateWifiCoordinate,
 } from '../src/lib/wifi.js';
 
-const hotspot = (overrides: Partial<WifiHotspot> = {}): WifiHotspot => ({
-  id: 'site-1',
-  siteId: 'site-1',
-  hotspotTypeZh: '圖書館',
-  hotspotCategory: 'library',
-  nameZh: '市立圖書館',
-  areaZh: '信義區',
-  addressZh: '市府路 1 號',
-  latitude: 25.0375,
-  longitude: 121.5637,
-  coordinateStatus: 'valid',
-  isTaipeiCity: true,
-  agencyZh: '資訊局',
-  vendorId: 'VENDOR',
-  hotspotId: 'HOTSPOT-1',
-  source: '臺北市公眾區免費無線上網熱點資料(新版)',
-  ...overrides,
-});
+const hotspot = (overrides: Partial<WifiHotspot> = {}): WifiHotspot =>
+  validateHotspots([
+    {
+      id: 'site-1',
+      siteId: 'site-1',
+      hotspotTypeZh: '圖書館',
+      hotspotCategory: 'library',
+      nameZh: '市立圖書館',
+      areaZh: '信義區',
+      addressZh: '市府路 1 號',
+      latitude: 25.0375,
+      longitude: 121.5637,
+      coordinateStatus: 'valid',
+      isTaipeiCity: true,
+      agencyZh: '資訊局',
+      vendorId: 'VENDOR',
+      hotspotId: 'HOTSPOT-1',
+      source: '臺北市公眾區免費無線上網熱點資料(新版)',
+      ...overrides,
+    },
+  ])[0]!;
 
 test('normalization trims column names, coordinates, and district suffixes', () => {
   assert.equal(normalizeColumnName(' \uFEFF SITE_ID '), 'SITE_ID');
@@ -47,7 +51,10 @@ test('coordinate validation distinguishes valid, missing, and outlier values', (
   assert.equal(validateWifiCoordinate(undefined, 25.04), 'missing');
   assert.equal(validateWifiCoordinate(120, 25.04), 'outlier');
   assert.equal(hasValidCoordinates(hotspot()), true);
-  assert.equal(hasValidCoordinates(hotspot({ latitude: undefined, coordinateStatus: 'missing' })), false);
+  assert.equal(
+    hasValidCoordinates(hotspot({ latitude: undefined, coordinateStatus: 'missing' })),
+    false,
+  );
 });
 
 test('category mapping follows the requested Chinese hotspot types', () => {
@@ -60,24 +67,36 @@ test('category mapping follows the requested Chinese hotspot types', () => {
 test('filters search bilingual fields and respect Taipei City only', () => {
   const records = [
     hotspot({ nameEn: 'City Library' }),
-    hotspot({ id: 'outside', siteId: 'outside', nameZh: '新店站', areaZh: '新店區', isTaipeiCity: false }),
+    hotspot({
+      id: 'outside',
+      siteId: 'outside',
+      nameZh: '新店站',
+      areaZh: '新店區',
+      isTaipeiCity: false,
+    }),
   ];
-  assert.equal(filterWifiHotspots(records, {
-    search: 'city library',
-    area: '',
-    hotspotType: '',
-    agency: '',
-    vendor: '',
-    taipeiCityOnly: false,
-  }).length, 1);
-  assert.equal(filterWifiHotspots(records, {
-    search: '',
-    area: '',
-    hotspotType: '',
-    agency: '',
-    vendor: '',
-    taipeiCityOnly: true,
-  }).length, 1);
+  assert.equal(
+    filterWifiHotspots(records, {
+      search: 'city library',
+      area: '',
+      hotspotType: '',
+      agency: '',
+      vendor: '',
+      taipeiCityOnly: false,
+    }).length,
+    1,
+  );
+  assert.equal(
+    filterWifiHotspots(records, {
+      search: '',
+      area: '',
+      hotspotType: '',
+      agency: '',
+      vendor: '',
+      taipeiCityOnly: true,
+    }).length,
+    1,
+  );
 });
 
 test('distance helpers calculate, format, and link coordinates', () => {
@@ -85,7 +104,10 @@ test('distance helpers calculate, format, and link coordinates', () => {
   assert.ok(meters > 400 && meters < 600);
   assert.equal(formatDistance(280, 'zh'), '280 公尺');
   assert.equal(formatDistance(1280, 'en'), '1.3 km');
-  assert.equal(getGoogleMapsUrl(25.0375, 121.5637), 'https://www.google.com/maps?q=25.0375,121.5637');
+  assert.equal(
+    getGoogleMapsUrl(25.0375, 121.5637),
+    'https://www.google.com/maps?q=25.0375,121.5637',
+  );
 });
 
 test('summary counts valid, Taipei, outside, area, type, category, and agency totals', () => {
@@ -97,6 +119,7 @@ test('summary counts valid, Taipei, outside, area, type, category, and agency to
       areaZh: '新店區',
       isTaipeiCity: false,
       coordinateStatus: 'outlier',
+      latitude: 20,
       agencyZh: undefined,
     }),
   ]);

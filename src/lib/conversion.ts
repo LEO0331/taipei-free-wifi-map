@@ -5,7 +5,7 @@ import {
   normalizeArea,
   normalizeColumnName,
   parseCoordinate,
-  validateWifiCoordinate,
+  makeCoordinates,
 } from './wifi.js';
 
 export const WIFI_SOURCE = '臺北市公眾區免費無線上網熱點資料(新版)';
@@ -44,12 +44,10 @@ export function convertWifiRow(rawRow: Record<string, string>, index: number): W
     cityZh: optional(row.county),
     areaZh,
     addressZh: optional(row.ADDR) ?? '未提供地址',
-    latitude,
-    longitude,
-    coordinateStatus: validateWifiCoordinate(longitude, latitude),
-    isTaipeiCity: TAIPEI_CITY_DISTRICTS.includes(
-      areaZh as (typeof TAIPEI_CITY_DISTRICTS)[number],
-    ),
+    ...makeCoordinates(longitude, latitude),
+    isTaipeiCity:
+      (!row.county || ['臺北市', '台北市'].includes(row.county)) &&
+      TAIPEI_CITY_DISTRICTS.includes(areaZh as (typeof TAIPEI_CITY_DISTRICTS)[number]),
     ministryEn: optional(row['E-MINISTRY']),
     agencyEn: optional(row.E_AGENCY),
     hotspotTypeEn: optional(row.E_STYPE),

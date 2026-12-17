@@ -1,62 +1,58 @@
-import { mkdir, readdir, stat, writeFile } from 'node:fs/promises';
-import path from 'node:path';
-
-const SOURCE_URL =
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { parseInventoryCsv } from '../src/lib/csv.js';
+const source = JSON.parse(await readFile('data/raw/wifi-hotspots/accepted-source.json', 'utf8'));
+const url =
   'https://data.taipei/api/frontstage/tpeod/dataset/resource.download?rid=549b3a9b-eb6c-4cb1-848b-8c238735e2db';
-const rawDirectory = path.resolve('data/raw/wifi-hotspots');
-const metadataPath = path.join(rawDirectory, 'download-metadata.json');
-const force = process.argv.includes('--force');
-
-await mkdir(rawDirectory, { recursive: true });
-const existingFiles = (await readdir(rawDirectory)).filter((file) => file.endsWith('.csv')).sort();
-
-if (existingFiles.length && !force) {
-  const existingPath = path.join(rawDirectory, existingFiles.at(-1)!);
-  const details = await stat(existingPath);
+if (!process.argv.includes('--force')) {
+  const bytes = await readFile(source.path);
+  if (
+    createHash('sha256').update(bytes).digest('hex') !== source.sha256 ||
+    bytes.length !== source.bytes
+  )
+    throw new Error('Retained source failed verification.');
+  console.log(
+    'Verified retained accepted source; use --force to stage a candidate, not activate it.',
+  );
+} else {
+  const response = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(30_000) });
+  if (!response.ok || !response.body) throw new Error('Official source request failed.');
+  const reader = response.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let length = 0;
+  try {
+    for (;;) {
+      const next = await reader.read();
+      if (next.done) break;
+      length += next.value.byteLength;
+      if (length > 10_000_000) throw new Error('Candidate too large.');
+      chunks.push(next.value);
+    }
+  } finally {
+    await reader.cancel().catch(() => {});
+  }
+  const bytes = Buffer.concat(chunks);
+  const rows = parseInventoryCsv(bytes);
+  const sha256 = createHash('sha256').update(bytes).digest('hex');
+  const dir = 'data/raw/wifi-hotspots/candidates';
+  await mkdir(dir, { recursive: true });
+  const file = dir + '/' + sha256 + '.csv';
+  await writeFile(file, bytes);
   await writeFile(
-    metadataPath,
+    dir + '/' + sha256 + '.json',
     JSON.stringify(
       {
-        sourceUrl: SOURCE_URL,
-        downloadedAt: details.mtime.toISOString(),
-        file: path.relative(process.cwd(), existingPath),
-        fileSize: details.size,
-        reusedExistingFile: true,
-        notes: ['Existing CSV retained. Pass --force to download the official resource again.'],
+        path: file,
+        sha256,
+        bytes: length,
+        sourceUrl: url,
+        retrievedAt: new Date().toISOString(),
+        rows: rows.length,
+        status: 'pending-review',
       },
       null,
       2,
     ),
   );
-  console.log(`Using existing CSV: ${path.relative(process.cwd(), existingPath)}`);
-  process.exit(0);
+  console.log('Candidate retained for explicit schema and provenance review:', file);
 }
-
-const response = await fetch(SOURCE_URL, { signal: AbortSignal.timeout(30_000) });
-if (!response.ok) {
-  throw new Error(`Failed to download CSV: ${response.status} ${response.statusText}`);
-}
-
-const bytes = Buffer.from(await response.arrayBuffer());
-if (!bytes.subarray(0, 200).toString('utf8').replace(/^\uFEFF/, '').startsWith('SITE_ID,')) {
-  throw new Error('Downloaded resource is not the expected Taipei Free Wi-Fi CSV.');
-}
-const date = new Date().toISOString().slice(0, 10);
-const outputPath = path.join(rawDirectory, `taipei-free-wifi-${date}.csv`);
-await writeFile(outputPath, bytes);
-await writeFile(
-  metadataPath,
-  JSON.stringify(
-    {
-      sourceUrl: SOURCE_URL,
-      downloadedAt: new Date().toISOString(),
-      file: path.relative(process.cwd(), outputPath),
-      fileSize: bytes.byteLength,
-      reusedExistingFile: false,
-      notes: ['Official CSV resource downloaded from Taipei Open Data.'],
-    },
-    null,
-    2,
-  ),
-);
-console.log(`Downloaded ${bytes.byteLength.toLocaleString()} bytes to ${outputPath}`);

@@ -12,3 +12,9 @@ tests/*.d.ts
 .omx
 .venv-*/
 __pycache__/
+
+.release-public/
+playwright-report/
+test-results/
+.stryker-tmp/
+reports/

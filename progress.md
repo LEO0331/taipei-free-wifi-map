@@ -130,3 +130,10 @@ Do not restore generated `.js` or `.d.ts` files beside TypeScript sources. The b
 - Regenerated the geographic manifest with the pinned dependencies. Only the Shapely and GEOS (3.13.1 to 3.14.1) toolchain provenance fields changed. All six retained geographic artifact hashes, geographic edition ID and 288-scenario hash remained identical.
 - Local `npm run verify:full` passed all 49 Node tests, 8 GIS tests, deterministic artifact generation, static checks, production build and verification of all 24 release artifacts. The reproducibility gate remains strict. Hosted CI will verify the updated PR; no merge/deploy performed.
 - Shapely now emits a non-fatal deprecation warning for `shapely.ops.transform`; migrate that API separately with a reproducibility check.
+
+## 2027-01-02 — PR #23 pyproj dependency update (feat-010)
+
+- CI run 53256717487 passed dependency installation, Python static analysis, dependency audit, Node checks and eight GIS tests but failed the strict geographic pointer comparison. pyproj 3.8.0 bundles PROJ 9.8.1, which produces a new content-addressed edition.
+- Regenerated with Python 3.14.2, Node 24.24.0 and the exact pinned GIS dependencies from the retained, SHA-256-validated source files. New geographic edition: `wifi-geo-154bda37772ba7da9260a415`; all 288 scenarios: `bbd92d7196381932b00f61927470df0cc8acca9a7cdb2ccc2ed5e5410f87b320`, matching the failed hosted run's generated values. Four of six geographic content hashes are unchanged; the coordinate audit and snapshot changed. Keep the historical edition and its scenario file; publication follows the new pointers only.
+- Eight GIS tests passed and `npm run data:verify:geographic` reproduced both new pointers byte-for-byte on a second build. Default denominator 87, baseline 69 and optimization unavailable are unchanged. All nine Git blob SHAs were verified against the generated local bytes. No source data, methods, thresholds, CI gates or app logic were edited.
+- Full release, browser, mutation and agent checks remain pending on the updated PR; the focused local workspace did not contain the full app checkout. No merge or deployment performed.
